@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIR | Cristhian Infante Rodríguez — AI Architect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,700&family=Noto+Serif+JP:wght@300;600&family=Orbitron:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { 
+      box-sizing: border-box; margin: 0; padding: 0; 
+      transition: background-color 0.7s cubic-bezier(0.4, 0, 0.2, 1), color 0.7s ease, font-family 0.7s ease, border-color 0.7s ease;
+    }
+
+    :root {
+      --black: #0A0A0A; --gold: #C9A84C; --gold-dim: #8a6e2f; --paper: #E8E4DC;
+      --paper-dim: #d4cfc5; --white: #F5F3EF; --muted: #6b6560;
+      --nav-bg: rgba(10, 10, 10, 0.95);
+      --border-color: rgba(201, 168, 76, 0.3);
+      --font-main: 'DM Sans', sans-serif; --font-display: 'Cormorant Garamond', serif;
+    }
+
+    body.theme-bosque {
+      --black: #1B261B; --gold: #A8E063; --gold-dim: #2D5A27; --paper: #E2F0D9;
+      --white: #F0FFF0; --muted: #A8E063; --nav-bg: rgba(27, 38, 27, 0.95);
+      --border-color: rgba(168, 224, 99, 0.4);
+      --font-main: 'Playfair Display', serif; --font-display: 'Playfair Display', serif;
+    }
+    body.theme-nikkei {
+      --black: #1A1A1A; --gold: #BC002D; --gold-dim: #80001C; --paper: #F4EAD5;
+      --white: #FFFFFF; --muted: #BC002D; --nav-bg: rgba(26, 26, 26, 0.95);
+      --border-color: rgba(188, 0, 45, 0.4);
+      --font-main: 'Noto Serif JP', serif; --font-display: 'Noto Serif JP', serif;
+    }
+    body.theme-cyberpunk {
+      --black: #050505; --gold: #00FF9F; --gold-dim: #BC13FE; --paper: #E0E0E0;
+      --white: #00FF9F; --muted: #BC13FE; --nav-bg: rgba(5, 5, 5, 0.95);
+      --border-color: rgba(0, 255, 159, 0.5);
+      --font-main: 'Orbitron', sans-serif; --font-display: 'Orbitron', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background-color: var(--black); color: var(--paper); font-family: var(--font-main); overflow-x: hidden; line-height: 1.7; }
+
+    /* ── NAVEGACIÓN (TAMAÑO INCREMENTADO) ── */
+    nav {
+      position: fixed; top: 0; width: 100%; padding: 1.2rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--nav-bg); backdrop-filter: blur(20px); z-index: 1000;
+      border-bottom: 2px solid var(--border-color);
+    }
+    .nav-logo { font-family: 'Space Mono', monospace; font-size: 0.9rem; color: var(--gold); letter-spacing: 0.1em; text-decoration: none; text-transform: uppercase; font-weight: 700; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-family: 'Space Mono', monospace; font-size: 0.85rem; color: var(--paper); text-decoration: none; text-transform: uppercase; letter-spacing: 0.1em; border: 1px solid transparent; padding: 8px 12px; transition: 0.3s; }
+    .nav-links a:hover { color: var(--gold); border-color: var(--gold); }
+
+    .theme-switcher { display: flex; gap: 0.8rem; padding: 6px; background: rgba(0,0,0,0.4); border-radius: 50px; border: 2px solid var(--border-color); margin-left: 2rem; }
+    .theme-btn { background: transparent; border: 1px solid transparent; cursor: pointer; padding: 10px; color: var(--paper); border-radius: 50%; display: flex; transition: transform 0.3s; }
+    .theme-btn.active { color: var(--black); background: var(--gold); border-color: var(--gold); transform: scale(1.15); }
+
+    /* ── HERO ── */
+    section { padding: 8rem 4rem 4rem; max-width: 1200px; margin: 0 auto; }
+    .hero { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; }
+    .shuffle-container { display: block; font-family: var(--font-display); font-size: clamp(3rem, 8vw, 5.5rem); color: var(--white); font-weight: 300; line-height: 1; }
+    .last-name { color: var(--gold); font-style: italic; display: block; margin-top: 0.5rem; }
+    .letter { display: inline-block; transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 0.4s ease; }
+    .letter.shuffling { transform: translate(var(--tx), var(--ty)) rotate(var(--tr)); opacity: 0.5; color: var(--gold); }
+
+    /* ── CONTENIDO ── */
+    h2 { font-family: var(--font-display); font-size: 2.8rem; color: var(--white); margin: 4rem 0 2.5rem; border-left: 5px solid var(--gold); padding-left: 1.5rem; font-weight: 300; }
+    h2 em { font-style: italic; color: var(--gold); }
+
+    .exp-item {
+      display: grid; grid-template-columns: 240px 1fr; gap: 3rem; padding: 3rem;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); margin-bottom: 2rem; border-radius: 4px;
+    }
+    .exp-date { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--gold); font-weight: 700; text-transform: uppercase; }
+    .exp-role { font-family: var(--font-display); font-size: 1.8rem; color: var(--white); margin-bottom: 1rem; }
+    
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .skill-box { background: rgba(0,0,0,0.3); border: 2px solid var(--border-color); padding: 2.5rem; border-radius: 4px; }
+    .skill-box h4 { font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--gold); margin-bottom: 1.5rem; text-transform: uppercase; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; }
+
+    .contact-links { display: flex; justify-content: space-around; gap: 2rem; border: 2px solid var(--border-color); padding: 3rem; background: rgba(0,0,0,0.4); margin-top: 4rem; }
+    .contact-label { font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+
+    svg { width: 22px; height: 22px; fill: currentColor; }
+
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 2rem; }
+      .nav-links { display: none; }
+      .nav-logo { font-size: 0.8rem; }
+      section { padding: 6rem 2rem; }
+      .exp-item, .skills-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body id="root-body">
+
+  <nav>
+    <a href="#" class="nav-logo">CIR // Cristhian Infante Rodríguez</a>
+    <div style="display:flex; align-items:center;">
+      <ul class="nav-links">
+        <li><a href="#work">Experience</a></li>
+        <li><a href="#skills">Stack</a></li>
+        <li><a href="#education">Foundation</a></li>
+      </ul>
+      <div class="theme-switcher">
+        <button class="theme-btn" onclick="applyTheme('default')" id="btn-default"><svg viewBox="0 0 24 24"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg></button>
+        <button class="theme-btn" onclick="applyTheme('bosque')" id="btn-bosque"><svg viewBox="0 0 24 24"><path d="M17,12L12,2L7,12h3c0,0-3.35,5.18-4.05,6.29C5.4,19.14,6.1,20,7,20h10c0.9,0,1.6-0.86,1.05-1.71C17.35,17.18,14,12,14,12H17z"/></svg></button>
+        <button class="theme-btn" onclick="applyTheme('nikkei')" id="btn-nikkei"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg></button>
+        <button class="theme-btn" onclick="applyTheme('cyberpunk')" id="btn-cyberpunk"><svg viewBox="0 0 24 24"><path d="M21 16.5C21 16.88 20.79 17.21 20.47 17.38L12.57 21.82C12.41 21.94 12.21 22 12 22C11.79 22 11.59 21.94 11.43 21.82L3.53 17.38C3.21 17.21 3 16.88 3 16.5V7.5C3 7.12 3.21 6.79 3.53 6.62L11.43 2.18C11.59 2.06 11.79 2 12 2C12.21 2 12.41 2.06 12.57 2.18L20.47 6.62C20.79 6.79 21 7.12 21 7.5V16.5Z"/></svg></button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <p style="font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--gold); letter-spacing: 0.3em; margin-bottom: 1.5rem; text-transform: uppercase;">AI Architect // Ops Strategist // Founder</p>
+    <h1 class="shuffle-container" id="hero-name-first"></h1>
+    <h1 class="shuffle-container last-name" id="hero-name-last"></h1>
+    <p style="font-size: 1.2rem; max-width: 700px; color: var(--paper-dim); margin-top: 2rem;">9+ años orquestando operaciones críticas. Transformando la complejidad en sistemas autónomos bajo el marco estratégico CIR.</p>
+  </section>
+
+  <section id="work">
+    <h2>Where I've <em>built</em></h2>
+    
+    <div class="exp-item">
+      <div class="exp-date">2024 — PRESENTE</div>
+      <div class="exp-content">
+        <h3 class="exp-role">AI Engineer / Founder @ CIR</h3>
+        <p>Liderazgo del "Proyecto 14": 14 negocios construidos con IA. Arquitectura de agentes multi-modelo, orquestación de flujos con n8n y sistemas de trading automatizado bajo la marca cir.pe.</p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">2018 — PRESENTE</div>
+      <div class="exp-content">
+        <h3 class="exp-role">Field Ops Coordinator @ Migraciones</h3>
+        <p>Gestión de fronteras procesando flujos masivos de pasajeros. Implementación de protocolos críticos de seguridad y optimización de flujos operativos en el Aeropuerto Internacional.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Technical <em>Stack</em></h2>
+    <div class="skills-grid">
+      <div class="skill-box">
+        <h4>01 // AI & AGENTS</h4>
+        <ul style="list-style:none; font-size: 0.95rem; color: var(--paper-dim);">
+          <li>Prompt Engineering</li>
+          <li>RAG & Multi-agent Systems</li>
+          <li>LiteLLM & NVIDIA NIM</li>
+        </ul>
+      </div>
+      <div class="skill-box">
+        <h4>02 // AUTOMATION</h4>
+        <ul style="list-style:none; font-size: 0.95rem; color: var(--paper-dim);">
+          <li>n8n Workflow Design</li>
+          <li>Docker & Docker Compose</li>
+          <li>Python / APIs Integration</li>
+        </ul>
+      </div>
+      <div class="skill-box">
+        <h4>03 // STRATEGY</h4>
+        <ul style="list-style:none; font-size: 0.95rem; color: var(--paper-dim);">
+          <li>PM4R Professional</li>
+          <li>Crisis Operations</li>
+          <li>Data Governance</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Foundation</h2>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+      <div>
+        <p class="exp-date">UNFV // 2015</p>
+        <h3 class="exp-role" style="font-size: 1.4rem;">Lic. en Psicología Social</h3>
+        <p style="color: var(--paper-dim);">Enfoque en comportamiento humano y toma de decisiones críticas.</p>
+      </div>
+      <div>
+        <p class="exp-date">IDB / PMI</p>
+        <h3 class="exp-role" style="font-size: 1.4rem;">PM4R Professional</h3>
+        <p style="color: var(--paper-dim);">Gestión de proyectos orientada a resultados e impacto estratégico.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-links">
+      <a href="mailto:cs.infante@gmail.com" style="text-decoration:none;"><span class="contact-label">Email</span><span style="color:var(--white);">cs.infante@gmail.com</span></a>
+      <a href="https://linkedin.com/in/cristhianr23" style="text-decoration:none;"><span class="contact-label">LinkedIn</span><span style="color:var(--white);">cristhianr23</span></a>
+      <a href="https://cir.pe" style="text-decoration:none;"><span class="contact-label">Web</span><span style="color:var(--white);">cir.pe</span></a>
+    </div>
+  </section>
+
+  <script>
+    const first = "Cristhian";
+    const last = "Infante Rodríguez";
+    
+    function initName(id, text) {
+      const el = document.getElementById(id);
+      el.innerHTML = '';
+      text.split('').forEach(char => {
+        const span = document.createElement('span');
+        span.textContent = char === ' ' ? '\u00A0' : char;
+        span.className = 'letter';
+        el.appendChild(span);
+      });
+    }
+
+    function shuffle() {
+      document.querySelectorAll('.letter').forEach(letter => {
+        const tx = (Math.random() - 0.5) * 350;
+        const ty = (Math.random() - 0.5) * 350;
+        const tr = (Math.random() - 0.5) * 100;
+        letter.style.setProperty('--tx', `${tx}px`);
+        letter.style.setProperty('--ty', `${ty}px`);
+        letter.style.setProperty('--tr', `${tr}deg`);
+        letter.classList.add('shuffling');
+      });
+      setTimeout(() => {
+        document.querySelectorAll('.letter').forEach(l => l.classList.remove('shuffling'));
+      }, 600);
+    }
+
+    function applyTheme(themeName) {
+      document.getElementById('root-body').className = themeName === 'default' ? '' : 'theme-' + themeName;
+      document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('btn-' + themeName)?.classList.add('active');
+      localStorage.setItem('cir_active_theme', themeName);
+      shuffle();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initName('hero-name-first', first);
+      initName('hero-name-last', last);
+      applyTheme(localStorage.getItem('cir_active_theme') || 'default');
+    });
+  </script>
+</body>
+</html>
