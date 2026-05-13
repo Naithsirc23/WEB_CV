@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cristhian Infante — AI Architect & Operations Strategist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:  #0A0A0A;
+      --gold:   #C9A84C;
+      --gold-dim: #8a6e2f;
+      --paper:  #E8E4DC;
+      --paper-dim: #d4cfc5;
+      --white:  #F5F3EF;
+      --muted:  #6b6560;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body:    'DM Sans', sans-serif;
+      --font-mono:    'Space Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--paper);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+      backdrop-filter: blur(2px);
+    }
+
+    .nav-logo {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left { padding-right: 4rem; }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--gold);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 6vw, 6rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.4s;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 2vw, 1.8rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.6s;
+    }
+
+    .hero-summary {
+      font-size: 0.95rem;
+      color: var(--paper-dim);
+      max-width: 480px;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.8s;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1s;
+    }
+
+    .btn-primary {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--gold);
+      padding: 0.9rem 2rem;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #e0bc60;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold-dim);
+      padding: 0.9rem 2rem;
+      text-decoration: none;
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--white);
+    }
+
+    /* Hero right — stat block */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-left: 1px solid rgba(201,168,76,0.15);
+      padding-left: 4rem;
+      opacity: 0;
+      animation: fadeIn 1.2s ease forwards 1.2s;
+    }
+
+    .stat-item {
+      padding: 2.5rem 0;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+    }
+
+    .stat-item:last-child { border-bottom: none; }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--muted);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* Gold diagonal accent */
+    .hero-accent {
+      position: absolute;
+      right: -100px;
+      top: 50%;
+      transform: translateY(-50%) rotate(15deg);
+      width: 2px;
+      height: 60vh;
+      background: linear-gradient(to bottom, transparent, var(--gold-dim), transparent);
+      opacity: 0.2;
+    }
+
+    /* ── SECTION COMMONS ── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 4rem;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--gold);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      max-width: 60px;
+      height: 1px;
+      background: var(--gold-dim);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 4rem;
+      line-height: 1.2;
+    }
+
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: #0d0d0d; }
+
+    .exp-grid {
+      display: grid;
+      gap: 0;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 3rem;
+      padding: 3rem 0;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+      transition: background 0.3s;
+      position: relative;
+    }
+
+    .exp-item::before {
+      content: '';
+      position: absolute;
+      left: -4rem; right: -4rem;
+      top: 0; bottom: 0;
+      background: rgba(201,168,76,0.02);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .exp-item:hover::before { opacity: 1; }
+
+    .exp-meta { padding-top: 0.25rem; }
+
+    .exp-date {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .exp-org {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .exp-content .exp-role {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .exp-content .exp-desc {
+      font-size: 0.875rem;
+      color: var(--paper-dim);
+      margin-bottom: 1.25rem;
+      line-height: 1.8;
+    }
+
+    .exp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border: 1px solid rgba(201,168,76,0.25);
+      color: var(--gold-dim);
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    .tag:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--black); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .skill-block {
+      background: #111;
+      padding: 2.5rem;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-block::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.5s ease;
+    }
+
+    .skill-block:hover::after { width: 100%; }
+    .skill-block:hover { background: #141414; }
+
+    .skill-block-icon {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .skill-block-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--white);
+      margin-bottom: 1.25rem;
+      font-weight: 400;
+    }
+
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .skill-list li {
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .skill-list li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--gold-dim);
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: #0d0d0d; }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+    }
+
+    .project-card {
+      background: #111;
+      padding: 3rem;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card:hover { background: #141414; }
+
+    .project-card.featured {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .project-status {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      display: inline-block;
+      margin-bottom: 1.25rem;
+    }
+
+    .project-status.active { color: #4ade80; border: 1px solid rgba(74,222,128,0.3); }
+    .project-status.building { color: var(--gold); border: 1px solid rgba(201,168,76,0.3); }
+
+    .project-name {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .project-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    /* ── EDUCATION & CERTS ── */
+    #education { background: var(--black); }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .edu-item {
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+      margin-bottom: 2.5rem;
+    }
+
+    .edu-item:last-child { border-bottom: none; margin-bottom: 0; }
+
+    .edu-degree {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+
+    .edu-school {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .edu-year {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+    }
+
+    .cert-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .cert-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .cert-bullet {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      margin-top: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .cert-name {
+      font-size: 0.85rem;
+      color: var(--paper-dim);
+      line-height: 1.5;
+    }
+
+    .cert-issuer {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 0.2rem;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: #0d0d0d;
+      text-align: center;
+      padding: 8rem 4rem;
+    }
+
+    .contact-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      line-height: 1.15;
+    }
+
+    .contact-headline em { font-style: italic; color: var(--gold); }
+
+    .contact-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 500px;
+      margin: 0 auto 3.5rem;
+      line-height: 1.8;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      margin-bottom: 4rem;
+    }
+
+    .contact-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+
+    .contact-link:hover { transform: translateY(-3px); }
+
+    .contact-link-label {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .contact-link-value {
+      font-size: 0.85rem;
+      color: var(--paper-dim);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 4rem;
+      border-top: 1px solid rgba(201,168,76,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-brand {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: rgba(107,101,96,0.5);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1.5rem 2rem; }
+      nav .nav-links { display: none; }
+
+      #hero {
+        grid-template-columns: 1fr;
+        padding: 8rem 2rem 4rem;
+        min-height: auto;
+      }
+
+      .hero-left { padding-right: 0; margin-bottom: 3rem; }
+
+      .hero-right {
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid rgba(201,168,76,0.15);
+        padding-top: 2rem;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 2rem;
+      }
+
+      .stat-item { border-bottom: none; padding: 0; }
+
+      section { padding: 4rem 2rem; }
+
+      .skills-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+      .edu-grid { grid-template-columns: 1fr; }
+
+      .exp-item { grid-template-columns: 1fr; gap: 1rem; }
+
+      footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">CIR / Cristhian Infante</a>
+    <ul class="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Stack</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">AI Architect · Operations Strategist · Founder</p>
+      <h1 class="hero-name">Cristhian<br><em>Infante</em></h1>
+      <p class="hero-title">Building AI systems that work at human scale</p>
+      <p class="hero-summary">
+        9+ years optimizing high-volume operations. 2+ years designing and deploying
+        conversational AI agents, automation pipelines, and autonomous trading systems.
+        Solopreneur running 14 ventures simultaneously under CIR — powered entirely by
+        AI-augmented execution.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn-primary">Get in Touch</a>
+        <a href="#experience" class="btn-secondary">View Work</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="stat-item">
+        <div class="stat-number">9+</div>
+        <div class="stat-label">Years in Operations</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">14</div>
+        <div class="stat-label">Ventures in Parallel</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">0</div>
+        <div class="stat-label">Complaints in 7 Years</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">88+</div>
+        <div class="stat-label">Automated Tests (MFT Bot)</div>
+      </div>
+    </div>
+
+    <div class="hero-accent"></div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label reveal">Professional Experience</p>
+    <h2 class="section-title reveal">Where I've <em>built</em><br>and operated</h2>
+
+    <div class="exp-grid">
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-date">Jan 2024 — Present</div>
+          <div class="exp-org">CIR / Proyecto 14<br>Lima, Peru</div>
+        </div>
+        <div class="exp-content">
+          <h3 class="exp-role">AI Agent Architect & Automation Engineer</h3>
+          <p class="exp-desc">
+            Designing and deploying conversational AI agents, multi-model LLM proxy stacks, and
+            autonomous Python bots as a solopreneur. Built Valeria — a WhatsApp agent for an
+            accounting firm — integrated a LiteLLM proxy routing to NVIDIA NIM (Kimi K2.5, Llama 4),
+            and developed an end-to-end n8n multi-agent pipeline producing structured Instagram carousels.
+            Also built a medium-frequency trading signal bot (~1,400 lines, 88+ tests) with ATR-based
+            signals, Kelly Criterion risk management, and natural-language Telegram notifications.
+          </p>
+          <div class="exp-tags">
+            <span class="tag">LiteLLM</span>
+            <span class="tag">n8n</span>
+            <span class="tag">Python / asyncio</span>
+            <span class="tag">RAG</span>
+            <span class="tag">Claude API</span>
+            <span class="tag">Docker</span>
+            <span class="tag">WhatsApp API</span>
+            <span class="tag">Prompt Engineering</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-date">Jul 2018 — Present</div>
+          <div class="exp-org">Superintendencia Nacional de Migraciones<br>Callao, Peru</div>
+        </div>
+        <div class="exp-content">
+          <h3 class="exp-role">Field Operations Coordinator (Officer)</h3>
+          <p class="exp-desc">
+            Managing critical border operations processing 200–300 passengers per shift with zero
+            escalated complaints over 7 years. Designed and implemented a Shadow Training system
+            for officer onboarding, standardizing protocols and reducing learning curves. Proactively
+            detected fraudulent documentation applying psychological de-escalation in high-pressure
+            environments.
+          </p>
+          <div class="exp-tags">
+            <span class="tag">High-Volume Operations</span>
+            <span class="tag">Risk Management</span>
+            <span class="tag">Training Design</span>
+            <span class="tag">Compliance</span>
+            <span class="tag">Negotiation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-date">Jan 2016 — Jan 2018</div>
+          <div class="exp-org">Fisiolife<br>Lima, Peru</div>
+        </div>
+        <div class="exp-content">
+          <h3 class="exp-role">Administrative & Data Coordinator</h3>
+          <p class="exp-desc">
+            Led migration from manual records to digital systems, increasing operational efficiency
+            by 30% and reducing administrative errors. Coordinated health campaigns and communication
+            workflows between medical staff and patients.
+          </p>
+          <div class="exp-tags">
+            <span class="tag">Digital Transformation</span>
+            <span class="tag">Data Systems</span>
+            <span class="tag">Process Optimization</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-date">Mar 2014 — Mar 2015</div>
+          <div class="exp-org">Consulado General del Perú<br>Valparaíso, Chile</div>
+        </div>
+        <div class="exp-content">
+          <h3 class="exp-role">Community Support Assistant</h3>
+          <p class="exp-desc">
+            Increased community engagement by 40% by restructuring outreach strategies and consular
+            events. Designed external communication materials simplifying complex bureaucratic
+            processes for the Peruvian community abroad.
+          </p>
+          <div class="exp-tags">
+            <span class="tag">Community Outreach</span>
+            <span class="tag">Humanitarian Affairs</span>
+            <span class="tag">Communication</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label reveal">Technical Stack</p>
+    <h2 class="section-title reveal">Tools I build <em>with</em></h2>
+
+    <div class="skills-grid">
+      <div class="skill-block reveal">
+        <div class="skill-block-icon">01 — AI & LLMs</div>
+        <h3 class="skill-block-title">AI Engineering</h3>
+        <ul class="skill-list">
+          <li>Prompt Engineering (zero-shot, few-shot, CoT)</li>
+          <li>RAG — Retrieval-Augmented Generation</li>
+          <li>LLM Agents: Claude API, OpenAI, LiteLLM</li>
+          <li>Models: Claude 3.x, Kimi K2.5, Llama 4, Gemma</li>
+          <li>WhatsApp Business Platform (Whapi.cloud)</li>
+          <li>Telegram Bot API</li>
+          <li>Multi-agent orchestration (Paperclip / OpenClaw)</li>
+        </ul>
+      </div>
+
+      <div class="skill-block reveal">
+        <div class="skill-block-icon">02 — Development</div>
+        <h3 class="skill-block-title">Code & Automation</h3>
+        <ul class="skill-list">
+          <li>Python (asyncio, pytest, pandas, vectorbt)</li>
+          <li>JavaScript / Node.js</li>
+          <li>SQL / PostgreSQL / SQLite</li>
+          <li>n8n — end-to-end workflow automation</li>
+          <li>Docker / Docker Compose</li>
+          <li>REST APIs, webhooks, system integration</li>
+        </ul>
+      </div>
+
+      <div class="skill-block reveal">
+        <div class="skill-block-icon">03 — Infrastructure</div>
+        <h3 class="skill-block-title">Platforms & Infra</h3>
+        <ul class="skill-list">
+          <li>Linux (Debian/Ubuntu), bash scripting</li>
+          <li>GitHub, MCP Servers (filesystem, Playwright)</li>
+          <li>Ollama — local models (Llama, Qwen)</li>
+          <li>ngrok, Tailscale — secure networking</li>
+          <li>Open WebUI, Claude Code</li>
+          <li>Vercel — deployment & hosting</li>
+        </ul>
+      </div>
+
+      <div class="skill-block reveal">
+        <div class="skill-block-icon">04 — Operations</div>
+        <h3 class="skill-block-title">Ops & Strategy</h3>
+        <ul class="skill-list">
+          <li>Project Management for Development (PM4R)</li>
+          <li>Results-Based Management (GpRD)</li>
+          <li>High-volume ops (300+ users/shift)</li>
+          <li>Certified Extrajudicial Conciliator</li>
+          <li>Psychological de-escalation & negotiation</li>
+        </ul>
+      </div>
+
+      <div class="skill-block reveal">
+        <div class="skill-block-icon">05 — Psychology</div>
+        <h3 class="skill-block-title">Human Layer</h3>
+        <ul class="skill-list">
+          <li>Social Psychology (BSc, UNFV)</li>
+          <li>Conflict mediation & resolution</li>
+          <li>Training system design (Shadow Training)</li>
+          <li>Child development & clinical intervention</li>
+          <li>Intercultural public management (ENAP)</li>
+        </ul>
+      </div>
+
+      <div class="skill-block reveal">
+        <div class="skill-block-icon">06 — Languages</div>
+        <h3 class="skill-block-title">Communication</h3>
+        <ul class="skill-list">
+          <li>Spanish — Native</li>
+          <li>English — C1 Upper-Intermediate / Advanced</li>
+          <li>Technical writing in both languages</li>
+          <li>AI agent copywriting (Spanish, multi-persona)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label reveal">Active Ventures</p>
+    <h2 class="section-title reveal"><em>Proyecto 14</em> —<br>Building in public</h2>
+
+    <div class="projects-grid">
+
+      <div class="project-card featured reveal">
+        <div>
+          <span class="project-status building">Building</span>
+          <h3 class="project-name">Optima Nexus</h3>
+          <p class="project-desc">
+            B2B CX strategy consultancy delivering audits, flow diagnostics, and AI adoption
+            strategy for companies interacting with State entities. Strategy-only model —
+            no implementation. Powered by an MBO knowledge agent and autonomous CEO persona.
+          </p>
+          <div class="project-stack">
+            <span class="tag">B2B Consulting</span>
+            <span class="tag">AI Strategy</span>
+            <span class="tag">Paperclip</span>
+            <span class="tag">LiteLLM</span>
+          </div>
+        </div>
+        <div>
+          <span class="project-status active">Active</span>
+          <h3 class="project-name">ESV / Valeria</h3>
+          <p class="project-desc">
+            Conversational WhatsApp agent for an accounting practice. Handles tax queries,
+            escalation logic, and context management in production. Built with AgentKit +
+            Whapi.cloud + LiteLLM proxy, serving SMEs in Lima.
+          </p>
+          <div class="project-stack">
+            <span class="tag">WhatsApp API</span>
+            <span class="tag">AgentKit</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">Python</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-status building">Building</span>
+        <h3 class="project-name">MFT Bot</h3>
+        <p class="project-desc">
+          Medium-frequency trading signal bot (~1,400 lines, Python/asyncio). OrderBook + CVD
+          analysis, ATR14 signals on BTC-USDT / SOL-USDT, Kelly Criterion risk management,
+          Telegram notifications with natural-language reasoning. 88+ tests passing.
+        </p>
+        <div class="project-stack">
+          <span class="tag">Python / asyncio</span>
+          <span class="tag">Binance Futures</span>
+          <span class="tag">Telegram</span>
+          <span class="tag">vectorbt</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-status active">Active</span>
+        <h3 class="project-name">RainyForests</h3>
+        <p class="project-desc">
+          Faceless Instagram/YouTube channel — forests, flora, and fauna with a poetic aesthetic.
+          n8n content workflow operational (NVIDIA API → Pexels → delivery). Auto-posting pipeline
+          in progress.
+        </p>
+        <div class="project-stack">
+          <span class="tag">n8n</span>
+          <span class="tag">NVIDIA API</span>
+          <span class="tag">Instagrapi</span>
+          <span class="tag">Content Automation</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-status building">Building</span>
+        <h3 class="project-name">TRANSITUM</h3>
+        <p class="project-desc">
+          Premium arrival concierge for Lima. Full brand strategy completed — three service tiers
+          ($80–$700). Pilot phase targeting boutique hotel partnerships in Miraflores and Barranco.
+        </p>
+        <div class="project-stack">
+          <span class="tag">Hospitality</span>
+          <span class="tag">B2C</span>
+          <span class="tag">Brand Strategy</span>
+          <span class="tag">Lima</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="section-label reveal">Education & Credentials</p>
+    <h2 class="section-title reveal">Academic &<br><em>professional</em> foundation</h2>
+
+    <div class="edu-grid">
+      <div>
+        <div class="edu-item reveal">
+          <div class="edu-degree">Master's in Public Management</div>
+          <div class="edu-school">Universidad Nacional Mayor de San Marcos (UNMSM)</div>
+          <div class="edu-year">2021 — 2023 · Completed coursework</div>
+        </div>
+        <div class="edu-item reveal">
+          <div class="edu-degree">Bachelor's in Social Psychology</div>
+          <div class="edu-school">Universidad Nacional Federico Villarreal (UNFV)</div>
+          <div class="edu-year">2015</div>
+        </div>
+        <div class="edu-item reveal">
+          <div class="edu-degree">Diplomado — Oral Language Therapy</div>
+          <div class="edu-school">Universidad Católica Sedes Sapientiae (UCSS)</div>
+          <div class="edu-year">Focus: Child Development</div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <ul class="cert-list">
+          <li class="cert-item">
+            <div class="cert-bullet"></div>
+            <div>
+              <div class="cert-name">Project Management for Development (PM4R)</div>
+              <div class="cert-issuer">IDB / Project Management Institute</div>
+            </div>
+          </li>
+          <li class="cert-item">
+            <div class="cert-bullet"></div>
+            <div>
+              <div class="cert-name">Results-Based Management in Development (GpRD)</div>
+              <div class="cert-issuer">Inter-American Development Bank</div>
+            </div>
+          </li>
+          <li class="cert-item">
+            <div class="cert-bullet"></div>
+            <div>
+              <div class="cert-name">Intercultural Public Management</div>
+              <div class="cert-issuer">ENAP — Escuela Nacional de Administración Pública</div>
+            </div>
+          </li>
+          <li class="cert-item">
+            <div class="cert-bullet"></div>
+            <div>
+              <div class="cert-name">Certified Extrajudicial Conciliator</div>
+              <div class="cert-issuer">Ministry of Justice — Peru</div>
+            </div>
+          </li>
+          <li class="cert-item">
+            <div class="cert-bullet"></div>
+            <div>
+              <div class="cert-name">Occupational Health & Safety</div>
+              <div class="cert-issuer">Professional Certification</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label reveal" style="justify-content:center;">Let's Connect</p>
+    <h2 class="contact-headline reveal">
+      Available for <em>consulting,</em><br>collaboration & opportunity
+    </h2>
+    <p class="contact-sub reveal">
+      Based in Lima, operating globally. Open to AI consulting, automation projects,
+      and strategic partnerships across Proyecto 14 ventures.
+    </p>
+
+    <div class="contact-links reveal">
+      <a href="mailto:cs.infante@gmail.com" class="contact-link">
+        <span class="contact-link-label">Email</span>
+        <span class="contact-link-value">cs.infante@gmail.com</span>
+      </a>
+      <a href="https://linkedin.com/in/cristhianr23" target="_blank" class="contact-link">
+        <span class="contact-link-label">LinkedIn</span>
+        <span class="contact-link-value">cristhianr23</span>
+      </a>
+      <a href="https://cir.pe" target="_blank" class="contact-link">
+        <span class="contact-link-label">Portfolio</span>
+        <span class="contact-link-value">cir.pe</span>
+      </a>
+      <a href="tel:+51938716143" class="contact-link">
+        <span class="contact-link-label">Phone</span>
+        <span class="contact-link-value">+51 938 716 143</span>
+      </a>
+    </div>
+
+    <a href="mailto:cs.infante@gmail.com" class="btn-primary">Send a Message</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-brand">CIR — Cristhian Infante Rodríguez</span>
+    <span class="footer-copy">Lima, Peru · 2025 · Built with intention</span>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Smooth nav active state
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 200) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current
+          ? 'var(--gold)' : '';
+      });
+    });
+  </script>
+</body>
+</html>
